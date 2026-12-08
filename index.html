@@ -592,9 +592,120 @@
 
     </section>
 
+    <!-- ===================================================================== -->
+    <!-- 新增區塊：社群回饋實測探索區 + 問題與店家修改回報區                  -->
+    <!-- ===================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-7 pt-2">
+      
+      <!-- 1. 社群回饋探索區（一鍵帶關鍵字跳轉 Dcard / Threads） -->
+      <div class="bg-white border-4 border-macaron-ink rounded-[2.25rem] p-6 sm:p-8 shadow-cute flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-3 border-b-2 border-dashed border-gray-200 pb-4">
+            <span class="bg-macaron-blue border-2 border-macaron-ink text-macaron-ink font-black px-3.5 py-1.5 rounded-xl text-base shadow-cute-sm">
+              💬 社群實測
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-macaron-ink">
+              看看淡江人在聊什麼？
+            </h3>
+          </div>
+          
+          <p class="text-sm sm:text-base font-bold text-gray-600 mb-5 leading-relaxed">
+            想看最新避雷心得或隱藏版推薦？選擇生活圈或主題，點擊按鈕直接幫你帶入預設關鍵字跳轉搜尋！
+          </p>
+
+          <div class="space-y-4">
+            <div class="bg-macaron-blueLight/60 p-4 rounded-3xl border-2 border-macaron-blue">
+              <label for="socialTopicSelect" class="block font-black text-base mb-2">
+                📍 選擇預設搜尋主題
+              </label>
+              <select id="socialTopicSelect" onchange="updateSocialKeywordPreview()" class="w-full bg-white border-2 border-macaron-ink rounded-2xl p-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-macaron-blue">
+                <option value="淡江大學城美食">🍱 淡江大學城美食</option>
+                <option value="淡江水源街美食">💧 淡江水源街美食</option>
+                <option value="淡江北新路美食">🛣️ 淡江北新路美食</option>
+                <option value="淡江金雞母美食">🐔 淡江金雞母美食</option>
+                <option value="淡水英專路美食">🏮 淡水英專路美食</option>
+                <option value="淡江 美食 推薦">✨ 淡江美食總推薦</option>
+                <option value="淡江 美食 避雷">⚡ 淡江美食避雷 / 實測心得</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="socialExtraInput" class="block font-black text-base mb-2">
+                🔎 補充特定店名或食物（選填）
+              </label>
+              <input type="text" id="socialExtraInput" oninput="updateSocialKeywordPreview()" placeholder="例如：拉麵、早午餐（留白則只搜尋上方選項）" class="w-full bg-gray-50 focus:bg-white border-2 border-macaron-ink rounded-2xl p-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-macaron-blue">
+            </div>
+
+            <div class="bg-macaron-yellowLight/80 border-2 border-macaron-ink rounded-2xl px-4 py-2.5 text-sm sm:text-base font-bold flex items-center justify-between gap-2">
+              <span>🎯 即將搜尋關鍵字：</span>
+              <span id="socialPreviewText" class="font-black text-pink-700">淡江大學城美食</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6 pt-4 border-t-2 border-dashed border-gray-200">
+          <button type="button" onclick="launchSocialSearch('dcard')" class="bg-[#006AA6] hover:bg-[#00588A] text-white border-3 border-macaron-ink rounded-2xl py-3.5 px-4 font-black text-base shadow-cute-sm btn-bounce transition flex items-center justify-center gap-2">
+            <span>📘 前往 Dcard 搜尋</span>
+          </button>
+          <button type="button" onclick="launchSocialSearch('threads')" class="bg-[#181818] hover:bg-[#333333] text-white border-3 border-macaron-ink rounded-2xl py-3.5 px-4 font-black text-base shadow-cute-sm btn-bounce transition flex items-center justify-center gap-2">
+            <span>🧵 前往 Threads 搜尋</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. 全站回報區（可選擇：提出店家修改需求 / 回報網頁問題） -->
+      <div class="bg-white border-4 border-macaron-ink rounded-[2.25rem] p-6 sm:p-8 shadow-cute flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-3 border-b-2 border-dashed border-gray-200 pb-4">
+            <span class="bg-macaron-purple border-2 border-macaron-ink text-macaron-ink font-black px-3.5 py-1.5 rounded-xl text-base shadow-cute-sm">
+              📮 情報回報
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-macaron-ink">
+              問題回報與店家修改
+            </h3>
+          </div>
+
+          <p class="text-sm sm:text-base font-bold text-gray-600 mb-5 leading-relaxed">
+            發現店家價格調漲、新開好店想推薦，或是網頁按鈕怪怪的嗎？選擇類型告訴我們！
+          </p>
+
+          <form id="globalFeedbackForm" onsubmit="handleGlobalFeedback(event)" class="space-y-4">
+            <div class="bg-macaron-purpleLight/60 p-4 rounded-3xl border-2 border-macaron-purple">
+              <label for="globalReportType" class="block font-black text-base mb-2">
+                📋 請選擇回報類型
+              </label>
+              <select id="globalReportType" onchange="updateGlobalReportFormUI()" class="w-full bg-white border-2 border-macaron-ink rounded-2xl p-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-macaron-purple">
+                <option value="store_edit">🍜 提出店家修改需求（新店推薦 / 價格 / 停業）</option>
+                <option value="web_bug">🛠️ 回報網頁問題（畫面跑版 / 按鈕或功能異常）</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="globalTargetLabel" for="globalTargetInput" class="block font-black text-base mb-2">
+                🏪 店家名稱 / 所在生活圈
+              </label>
+              <input type="text" id="globalTargetInput" required placeholder="例如：水源街 阿婆乾麵（或想推薦的新店名）" class="w-full bg-gray-50 focus:bg-white border-2 border-macaron-ink rounded-2xl p-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-macaron-purple">
+            </div>
+
+            <div>
+              <label for="globalDetailInput" class="block font-black text-base mb-2">
+                ✏️ 詳細說明內容
+              </label>
+              <textarea id="globalDetailInput" rows="2" required placeholder="請描述要修改的資訊，例如：已新增 LINE Pay、均消調漲為 95 元，或推薦新增這家店..." class="w-full bg-gray-50 focus:bg-white border-2 border-macaron-ink rounded-2xl p-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-macaron-purple resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-macaron-mint hover:bg-[#72c99e] text-macaron-ink border-3 border-macaron-ink rounded-2xl py-3.5 px-5 font-black text-lg shadow-cute-mint btn-bounce transition flex items-center justify-center gap-2 mt-2">
+              <span>🚀 送出回報內容</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
-  <!-- 回報更新小互動彈窗 (Modal) -->
+  <!-- 單一店家快速回報小互動彈窗 (Modal) -->
   <div id="reportModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white border-4 border-macaron-ink rounded-[2.25rem] max-w-lg w-full p-7 shadow-cute transform transition-all">
       <div class="flex items-center justify-between mb-4">
@@ -1586,6 +1697,59 @@
         toast.classList.remove("opacity-100");
         toast.classList.add("opacity-0");
       }, 3000);
+    }
+
+    // ==========================================
+    // 8. 社群實測搜尋跳轉 & 全站問題/店家修改回報
+    // ==========================================
+    function getComposedSocialKeyword() {
+      const topic = document.getElementById("socialTopicSelect").value;
+      const extra = document.getElementById("socialExtraInput").value.trim();
+      return extra ? `${topic} ${extra}` : topic;
+    }
+
+    function updateSocialKeywordPreview() {
+      document.getElementById("socialPreviewText").textContent = getComposedSocialKeyword();
+    }
+
+    function launchSocialSearch(platform) {
+      const keyword = getComposedSocialKeyword();
+      const encoded = encodeURIComponent(keyword);
+      const url = platform === "dcard"
+        ? `https://www.dcard.tw/search?query=${encoded}`
+        : `https://www.threads.net/search?q=${encoded}`;
+
+      showToast("🔍", `正在前往 ${platform === "dcard" ? "Dcard" : "Threads"} 搜尋「${keyword}」...`);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function updateGlobalReportFormUI() {
+      const type = document.getElementById("globalReportType").value;
+      const targetLabel = document.getElementById("globalTargetLabel");
+      const targetInput = document.getElementById("globalTargetInput");
+      const detailInput = document.getElementById("globalDetailInput");
+
+      if (type === "web_bug") {
+        targetLabel.textContent = "🖥️ 發生問題的頁面或功能（選填）";
+        targetInput.placeholder = "例如：Step 1 地圖按鈕、手機版畫面跑版";
+        targetInput.required = false;
+        detailInput.placeholder = "請簡單描述遇到的網頁問題，例如：點選「水源街」後沒有順利篩選...";
+      } else {
+        targetLabel.textContent = "🏪 店家名稱 / 所在生活圈";
+        targetInput.placeholder = "例如：水源街 阿婆乾麵（或想推薦的新店名）";
+        targetInput.required = true;
+        detailInput.placeholder = "請描述要修改的資訊，例如：已新增 LINE Pay、均消調漲為 95 元，或推薦新增這家店...";
+      }
+    }
+
+    function handleGlobalFeedback(event) {
+      event.preventDefault();
+      const type = document.getElementById("globalReportType").value;
+      const typeName = type === "web_bug" ? "網頁問題回報" : "店家修改需求";
+      
+      document.getElementById("globalFeedbackForm").reset();
+      updateGlobalReportFormUI();
+      showToast("📮", `已收到你的「${typeName}」，感謝讓淡江美食雷達更好用！`);
     }
   </script>
 </body>
